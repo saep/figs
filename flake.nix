@@ -68,28 +68,6 @@
         };
         private = ./private.nix;
       };
-
-      # configuration for personal computers
-      homeConfigurations = {
-        "saep@swaep" = home-manager.lib.homeManagerConfiguration {
-          inherit pkgs;
-          modules = with hmModules; [
-            catppuccin.homeModules.catppuccin
-            common
-            nvim
-            desktop.common
-            private
-            misc.syncthing
-          ];
-          extraSpecialArgs = {
-            username = "saep";
-            stateVersion = home-manager-state-version;
-            dpi = 96;
-            color = color;
-            isNixos = false;
-          };
-        };
-      };
       nixosConfigurations = {
         magma = nixpkgs.lib.nixosSystem {
           specialArgs = {
