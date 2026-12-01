@@ -34,8 +34,6 @@
       viAlias = true;
       vimAlias = true;
       vimdiffAlias = true;
-      withRuby = false;
-      withPython3 = false;
       plugins = with pkgs.vimPlugins; [
         blink-cmp
         blink-compat
