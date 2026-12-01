@@ -39,7 +39,7 @@
       ];
     in
     rec {
-      home-manager-state-version = "22.05";
+      home-manager-state-version = "26.11";
       hm = home-manager;
       color = (import ./colors/catppuccin/mocha.nix).color;
       pkgs = import nixpkgs {
