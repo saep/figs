@@ -82,6 +82,7 @@
               catppuccin.nixosModules.catppuccin
               home-manager.nixosModules.home-manager
               {
+                home-manager.useGlobalPkgs = true;
                 home-manager.users.saep = {
                   home.username = username;
                   home.homeDirectory = "/home/${username}";
@@ -97,7 +98,6 @@
                   ];
                 };
                 home-manager.extraSpecialArgs = {
-                  inherit pkgs;
                   username = username;
                   stateVersion = home-manager-state-version;
                   color = color;
