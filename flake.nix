@@ -41,6 +41,21 @@
     rec {
       home-manager-state-version = "26.11";
       hm = home-manager;
+
+      mkNeovim =
+        args:
+        import ./nvim/exe.nix (
+          {
+            inherit pkgs;
+            lib = nixpkgs.lib;
+            plugins = (import ./nvim/plugins.nix { inherit pkgs; }).plugins;
+            extraPackages = (import ./nvim/plugins.nix { inherit pkgs; }).extraPackages;
+            configDir = ./nvim;
+          }
+          // args
+        );
+      mkNeovimLive = mkNeovim { configDir = null; };
+
       color = (import ./colors/catppuccin/mocha.nix).color;
       pkgs = import nixpkgs {
         system = "x86_64-linux";
@@ -68,6 +83,11 @@
         };
         private = ./private.nix;
       };
+      lib.mkNeovim = mkNeovim;
+      packages.x86_64-linux = {
+        neovim = mkNeovim { };
+        neovim-live = mkNeovimLive;
+      };
       nixosConfigurations = {
         magma = nixpkgs.lib.nixosSystem {
           specialArgs = {
@@ -76,6 +96,7 @@
           modules =
             let
               username = "saep";
+              saepfigsDirectory = "git/${username}/figs";
             in
             [
               ./nixos/magma/configuration.nix
@@ -96,13 +117,13 @@
                     private
                     misc.syncthing
                   ];
+                  saepNvim.liveRepoPath = "/home/${username}/${saepfigsDirectory}";
                 };
                 home-manager.extraSpecialArgs = {
-                  username = username;
+                  inherit username saepfigsDirectory;
                   stateVersion = home-manager-state-version;
                   color = color;
                   isNixos = true;
-                  saepfigsDirectory = "git/${username}/figs";
                 };
               }
             ];

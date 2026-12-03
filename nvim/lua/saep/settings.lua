@@ -17,7 +17,17 @@ vim.opt.formatoptions = vim.opt.formatoptions + "cqtnjr"
 vim.opt.swapfile = false
 vim.opt.spelllang = "en_us,de_de"
 vim.opt.spellfile = vim.fn.stdpath("cache") .. "/ende.utf-8.add"
-vim.opt.spell = true
+-- Enable spell only once a UI is attached. Enabling it up front makes Neovim
+-- prompt to download a missing .spl dictionary, which deadlocks non-interactive
+-- launches -- this config is sourced while the editor package generates its
+-- remote-plugin manifest. UIEnter also fires for Neovide, so spell-check still
+-- turns on there.
+vim.api.nvim_create_autocmd("UIEnter", {
+  once = true,
+  callback = function()
+    vim.opt.spell = true
+  end,
+})
 vim.o.pumblend = 15
 vim.o.pumheight = 15
 vim.o.winblend = 0
