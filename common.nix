@@ -27,7 +27,6 @@
     # command line utilities
     age # encrypt things with SSH-Keys
     ast-grep # grep for source code
-    babashka # bash, but clojure
     borgbackup
     curl
     dust # similar to du
