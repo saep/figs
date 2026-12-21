@@ -16,7 +16,7 @@
     };
     color = lib.mkOption {
       type = lib.types.attrs;
-      default = (import ../../colors/catppuccin/mocha.nix).color;
+      default = (import ./colors/catppuccin/_mocha.nix).color;
       description = ''
         Color pallete with 16 (terminal) colors that can be used to style generically.
         Since this config uses the catppuccin flake to style applications mostly 
