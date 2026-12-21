@@ -3,7 +3,7 @@
   ...
 }:
 let
-  inherit (config.saep) username saepfigsDir;
+  inherit (config.saep) saepfigsDir;
 in
 {
   flake.modules.homeManager.common =
@@ -72,10 +72,10 @@ in
           experimental-features = nix-command flakes
         '';
         configFile."nushell/keybindings.nu".source =
-          config.lib.file.mkOutOfStoreSymlink "/home/${username}/${saepfigsDir}/nushell/keybindings.nu";
+          config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/${saepfigsDir}/nushell/keybindings.nu";
 
         configFile."helix/".source =
-          config.lib.file.mkOutOfStoreSymlink "/home/${username}/${saepfigsDir}/helix/";
+          config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/${saepfigsDir}/helix/";
 
         systemDirs = {
           data = [
@@ -154,15 +154,15 @@ in
           ];
           sessionVariables =
             let
-              editor = "/home/${username}/.nix-profile/bin/nvim";
+              editor = "${config.home.homeDirectory}/.nix-profile/bin/nvim";
             in
             {
               EDITOR = editor;
               VISUAL = editor;
               MANPAGER = "${editor} +Man!";
               FLAKE_PATH = "${saepfigsDir}";
-              GOPATH = "/home/${username}/.cache/go";
-              GOBIN = "/home/${username}/.local/bin";
+              GOPATH = "${config.home.homeDirectory}/.cache/go";
+              GOBIN = "${config.home.homeDirectory}/.local/bin";
               SDL_JOYSTICK_HIDAPI = "0";
             };
           shellAliases = {
@@ -392,7 +392,7 @@ in
 
         nushell =
           let
-            editor = "/home/${username}/.nix-profile/bin/nvim";
+            editor = "${config.home.homeDirectory}/.nix-profile/bin/nvim";
           in
           {
             enable = true;

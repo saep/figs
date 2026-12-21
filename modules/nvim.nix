@@ -1,6 +1,6 @@
 { config, ... }:
 let
-  inherit (config.saep) username saepfigsDir;
+  inherit (config.saep) saepfigsDir;
 
   # Shared builder used by both flake packages and Home Manager
   mkNeovim =
@@ -75,7 +75,7 @@ in
         liveRepoPath = lib.mkOption {
           type = lib.types.str;
           default = "";
-          example = "/home/${username}/${saepfigsDir}";
+          example = lib.literalExpression ''"${config.home.homeDirectory}/${saepfigsDir}"'';
           description = ''
             Absolute path to a checkout of this flake whose `nvim/` config is loaded
             live. When set, the config is not baked into the package: a symlink into

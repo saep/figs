@@ -4,7 +4,7 @@
   ...
 }:
 let
-  inherit (config.saep) username saepfigsDir;
+  inherit (config.saep) saepfigsDir;
 in
 {
   flake.modules.homeManager.desktop =
@@ -39,7 +39,7 @@ in
           };
         };
         systemDirs = {
-          data = [ "/home/${username}/.nix-profile/share" ];
+          data = [ "${config.home.homeDirectory}/.nix-profile/share" ];
         };
         desktopEntries = {
           whatsapp = {
@@ -56,7 +56,7 @@ in
           };
         };
         configFile."wezterm/wezterm.lua".source =
-          config.lib.file.mkOutOfStoreSymlink "/home/${username}/${saepfigsDir}/desktop/wezterm.lua";
+          config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/${saepfigsDir}/desktop/wezterm.lua";
       };
 
       home.packages =
