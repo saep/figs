@@ -5,6 +5,7 @@
 }:
 let
   inherit (config.saep) saepfigsDir;
+  hmModules = config.flake.modules.homeManager;
 in
 {
   flake.modules.homeManager.desktop =
@@ -18,6 +19,10 @@ in
       isNixos = osConfig != null;
     in
     {
+
+      imports = [
+        hmModules.zen-browser
+      ];
 
       fonts.fontconfig.enable = true;
       home.language = {
