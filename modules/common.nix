@@ -4,6 +4,7 @@
 }:
 let
   inherit (config.saep) saepfigsDir;
+  hmModules = config.flake.modules.homeManager;
 in
 {
   flake.modules.homeManager.common =
@@ -14,6 +15,9 @@ in
       ...
     }:
     {
+      imports = [
+        hmModules.git
+      ];
       catppuccin = {
         enable = true;
         autoEnable = true;
@@ -57,7 +61,6 @@ in
       ];
 
       home.shellAliases = {
-        g = "git";
         ".." = "cd ..";
         "..." = "cd ../..";
         "...." = "cd ../../..";
@@ -270,102 +273,6 @@ in
         jjui = {
           enable = true;
         };
-        git = {
-          enable = true;
-          signing.format = "ssh";
-          settings = {
-            user = {
-              name = "Sebastian Witte";
-            };
-            alias = {
-              br = "branch";
-              cb = "switch -c";
-              st = "status";
-              fa = "fetch --all";
-              fo = "fetch origin";
-              fu = "fetch uptream";
-              pf = "push --force-with-lease";
-              rod = "!git fetch origin && git rebase origin/develop";
-              rom = "!git fetch origin && git rebase origin/main";
-              rum = "!git fetch upstream && git rebase upstream/main";
-            };
-            difftool = {
-              prompt = false;
-            };
-            rerere = {
-              enabled = true;
-            };
-            core = {
-              autocrlf = "input";
-            };
-            init = {
-              defaultBranch = "develop";
-            };
-            rebase = {
-              autoStash = true;
-              autosquash = true;
-              updateRefs = true;
-            };
-            merge = {
-              conflictstyle = "diff3";
-            };
-            pull = {
-              rebase = true;
-            };
-            push = {
-              default = "simple";
-            };
-            branch = {
-              sort = "-committerdate";
-            };
-            column = {
-              ui = "auto";
-            };
-            github = {
-              user = "saep";
-            };
-          };
-          ignores = [
-            # vim temporary files
-            "*.swp"
-            "*.swo"
-            "*~"
-            ".netrwhist"
-
-            # jujutsu
-            ".jj/"
-
-            # Haskell
-            ".stack-work/"
-            "dist/"
-            "dist-newstyle/"
-            "cabal.project.local*"
-
-            # intellij
-            ".idea/"
-            "*.iml"
-
-            # eclipse
-            ".classpath"
-            ".project"
-            ".settings/"
-            ".factorypath"
-
-            # Java
-            "target/"
-
-            # custom shell variables
-            ".envrc"
-            ".env"
-            ".direnv/"
-
-            "tags"
-          ];
-        };
-        gitui = {
-          enable = true;
-        };
-
         gpg = {
           enable = true;
         };
