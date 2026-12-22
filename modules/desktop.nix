@@ -20,6 +20,7 @@ in
         hmModules.zen-browser
         hmModules.wezterm
         hmModules.mpd
+        hmModules.zathura
       ];
 
       fonts.fontconfig.enable = true;
@@ -61,48 +62,5 @@ in
         pkgs.nerd-fonts.hasklug
         pkgs.nerd-fonts.droid-sans-mono
       ];
-
-      programs = {
-        zathura = {
-          enable = true;
-          options = {
-
-            # -*- mode: conf-space -*-
-
-            # Based on, edited by me (saep):
-            # Dark theme made in the spirit of 'alect-dark':
-            # <https://github.com/alezost/alect-themes>.
-
-            default-bg = "#1E1E1E";
-            default-fg = "#D4D4CF";
-            inputbar-bg = "#1E1E1E";
-            inputbar-fg = "#D4D4CF";
-            statusbar-bg = "#1E1E1E";
-            statusbar-fg = "#D4D4CF";
-
-            completion-bg = "#464646";
-            completion-fg = "#d5d2be";
-            completion-group-bg = "#464646";
-            completion-group-fg = "#099709";
-            completion-highlight-bg = "#6f6f6f";
-            completion-highlight-fg = "#d5d2be";
-
-            notification-bg = "#464646";
-            notification-fg = "#f6f0e1";
-            notification-warning-bg = "#464646";
-            notification-warning-fg = "#e8e815";
-            notification-error-bg = "#c64242";
-            notification-error-fg = "#f6f0e1";
-
-            index-bg = "#1E1E1E";
-            index-fg = "#D4D4CF";
-            index-active-bg = "#1E1E1E";
-            index-active-fg = "#D4D4CF";
-
-            recolor-lightcolor = "#1E1E1E";
-            recolor-darkcolor = "#D4D4CF";
-          };
-        };
-      };
     };
 }
