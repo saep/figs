@@ -38,7 +38,7 @@ let
     if configDir == null then
       null
     else
-      pkgs.runCommand "figs-nvim-config" { } ''
+      pkgs.runCommand "saepfigs-nvim-config" { } ''
         mkdir -p $out
         cp -r ${configDir}/. $out/
         chmod -R u+w $out

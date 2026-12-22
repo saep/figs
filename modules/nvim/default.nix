@@ -1,21 +1,22 @@
 { config, ... }:
 let
   inherit (config.saep) saepfigsDir;
+  hmModules = config.flake.modules.homeManager;
 
   # Shared builder used by both flake packages and Home Manager
   mkNeovim =
     {
       pkgs,
       lib,
-      configDir ? ../nvim,
+      configDir ? ../../nvim,
       name ? "nvim",
       viAlias ? false,
       vimAlias ? false,
     }:
     let
-      editor = import ../nvim/plugins.nix { inherit pkgs; };
+      editor = import ./_plugins.nix { inherit pkgs; };
     in
-    import ../nvim/exe.nix {
+    import ./_exe.nix {
       inherit
         pkgs
         lib
@@ -28,7 +29,7 @@ let
     };
 in
 {
-  # 1. Expose standalone packages on the flake (`nix build .#neovim` / `.#neovim-live`)
+  # Expose standalone packages on the flake (`nix build .#neovim` / `.#neovim-live`)
   perSystem =
     { pkgs, lib, ... }:
     {
@@ -41,7 +42,6 @@ in
       };
     };
 
-  # 2. Expose the Home Manager module (`flake.modules.homeManager.nvim`)
   flake.modules.homeManager.nvim =
     {
       config,
@@ -85,6 +85,10 @@ in
           '';
         };
       };
+
+      imports = [
+        hmModules.lazygit # snacks uses it
+      ];
 
       config = {
         catppuccin.nvim.enable = false; # incompatible with how I configure neovim

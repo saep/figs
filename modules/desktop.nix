@@ -1,4 +1,3 @@
-# Applications used on desktop computers and laptops
 {
   config,
   ...

@@ -21,11 +21,11 @@ The configuration can be installed by running `result/activate` or by passing
 ## Neovim
 
 The editor is built into a single package by the flake (see
-[exe.nix](./nvim/exe.nix) and [plugins.nix](./plugins.nix)): the config from
-`nvim/`, the plugin set and the external tools (language servers, etc.) are
-baked together, so there is no `~/.config/nvim` and nothing to symlink. The
-config is shipped as a `pack/*/start` entry, which is what lets Neovim source
-`after/plugin/*.lua`.
+[exe.nix](./modules/nvim/_exe.nix) and
+[plugins.nix](./modules/nvim/_plugins.nix)): the config from `nvim/`, the plugin
+set and the external tools (language servers, etc.) are baked together, so there
+is no `~/.config/nvim` and nothing to symlink. The config is shipped as a
+`pack/*/start` entry, which is what lets Neovim source `after/plugin/*.lua`.
 
 ```sh
 nix build .#packages.x86_64-linux.neovim    # self-contained editor
@@ -38,8 +38,8 @@ The executable name is configurable (the package still provides `nvim`, plus
 saepNvim.name = "vim";   # Home Manager option
 ```
 
-or, for a one-off package: `.#packages` via `outputs.lib.mkNeovim { name =
-"..."; }`.
+or, for a one-off package: `.#packages` via
+`outputs.lib.mkNeovim { name = "..."; }`.
 
 ### Editing the config without rebuilding
 

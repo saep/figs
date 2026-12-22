@@ -5,7 +5,7 @@
     let
       patchedLazygit = pkgs.lazygit.overrideAttrs (oldAttrs: {
         patches = (oldAttrs.patches or [ ]) ++ [
-          ../patches/lazygit-scroll-partial-pages.patch
+          ./lazygit-scroll-partial-pages.patch
         ];
       });
     in
