@@ -21,6 +21,7 @@ in
     {
 
       imports = [
+        hmModules.chromium-browser
         hmModules.zen-browser
       ];
 
@@ -46,20 +47,6 @@ in
         systemDirs = {
           data = [ "${config.home.homeDirectory}/.nix-profile/share" ];
         };
-        desktopEntries = {
-          whatsapp = {
-            name = "Whatsapp";
-            exec = "${pkgs.chromium}/bin/chromium --app=https://web.whatsapp.com";
-            terminal = false;
-            icon = "chromium-browser";
-          };
-          youtube = {
-            name = "Youtube";
-            exec = "${pkgs.chromium}/bin/chromium --app=https://youtube.com";
-            terminal = false;
-            icon = "chromium-browser";
-          };
-        };
         configFile."wezterm/wezterm.lua".source =
           config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/${saepfigsDir}/desktop/wezterm.lua";
       };
@@ -73,7 +60,6 @@ in
         ++ [
 
           keepassxc
-          chromium
 
           xdg-utils
 
@@ -94,68 +80,6 @@ in
       catppuccin.wezterm.enable = false; # builtin
 
       programs = {
-        chromium = {
-          enable = true;
-          package = pkgs.chromium;
-          extensions = [
-            { id = "dbepggeogbaibhgnhhndojpepiihcmeb"; } # vimium
-            { id = "oboonakemofpalcgghocfoadofidjkkk"; } # keepassxc-browser
-            { id = "bkkmolkhemgaeaeggcmfbghljjjoofoh"; } # catppuccin mocha
-            { id = "alageihdeogmjlkgifaeefodfbdbljjf"; } # auto high quality youtube
-            { id = "mnjggcdmjocbbbhaepdhchncahnbgone"; } # sponsorblock for youtube
-            { id = "cimiefiiaegbelhefglklhhakcgmhkai"; } # plasma integration
-          ];
-        };
-        firefox = {
-          enable = true;
-          configPath = "${config.xdg.configHome}/mozilla/firefox";
-          profiles = {
-            default = {
-              id = 0;
-              settings = {
-                "browser.aboutConfig.showWarning" = false;
-                "browser.newtabpage.activity-stream.showSponsoredTopSites" = false;
-                "browser.search.suggest.enabled" = false; # they are terrible for advanced users
-                "browser.startup.page" = 3; # restore previous tabs and windows
-                "browser.urlbar.placeholderName" = "DuckDuckGo";
-                "toolkit.legacyUserProfileCustomizations.stylesheets" = true;
-                "media.videocontrols.picture-in-picture.video-toggle.enabled" = false;
-                "media.hardwaremediakeys.enabled" = true;
-                "sidebar.verticalTabs" = true;
-                "sidebar.main.tools" = "";
-              };
-              userChrome = ''
-                #TabsToolbar
-                {
-                  visibility: collapse;
-                }
-                #statuspanel[type="overLink"] #statuspanel-label
-                #statuspanel[type="status"] #statuspanel-label[value^="Look"],
-                #statuspanel[type="status"] #statuspanel-label[value^="Connect"],
-                #statuspanel[type="status"] #statuspanel-label[value^="Send"],
-                #statuspanel[type="status"] #statuspanel-label[value^="Transfer"],
-                #statuspanel[type="status"] #statuspanel-label[value^="Read"],
-                #statuspanel[type="status"] #statuspanel-label[value^="Wrote"],
-                #statuspanel[type="status"] #statuspanel-label[value^="Wait"],
-                #statuspanel[type="status"] #statuspanel-label[value*="TLS handshake"],
-                #statuspanel[type="status"] #statuspanel-label[value*="FTP transaction"] {
-                display:none!important;
-                }
-              '';
-              extensions.packages = with pkgs.nur.repos.rycee.firefox-addons; [
-                consent-o-matic
-                darkreader
-                foxyproxy-standard
-                floccus
-                keepassxc-browser
-                privacy-badger
-                sponsorblock
-                vimium
-                ublock-origin
-              ];
-            };
-          };
-        };
         wezterm = {
           enable = true; # currently broken https://github.com/wez/wezterm/issues/5990
           # error message when trying to source non-existent file
