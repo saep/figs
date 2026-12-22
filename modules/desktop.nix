@@ -124,14 +124,6 @@ in
         mpdris2 = {
           enable = true;
         };
-        pueue = {
-          enable = true;
-          settings = {
-            daemon = {
-              default_parallel_tasks = 6;
-            };
-          };
-        };
       };
     };
 }
