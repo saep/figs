@@ -41,8 +41,6 @@ in
         graphviz
         hyperfine # similar to time
 
-        helix # until I've got a stable config, keep it here
-
         inotify-tools
         isa-l # igzip is a really fast gzip
         yq-go
@@ -76,9 +74,6 @@ in
         '';
         configFile."nushell/keybindings.nu".source =
           config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/${saepfigsDir}/nushell/keybindings.nu";
-
-        configFile."helix/".source =
-          config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/${saepfigsDir}/helix/";
 
         systemDirs = {
           data = [
