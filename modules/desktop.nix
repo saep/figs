@@ -30,21 +30,11 @@ in
 
       xdg = {
         enable = true;
-        mimeApps = {
-          enable = false;
-          defaultApplications = {
-            "text/*" = "nvim.desktop";
-            "text/plain" = "nvim.desktop";
-            "application/json" = "nvim.desktop";
-            "applications/pdf" = "org.pwmt.zathura-pdf-mupdf.desktop";
-            "x-scheme-handler/http" = "app.zen_browser.zen.desktop";
-            "x-scheme-handler/https" = "app.zen_browser.zen.desktop";
-            "text/html" = "app.zen_browser.zen.desktop";
-          };
-        };
         systemDirs = {
           data = [ "${config.home.homeDirectory}/.nix-profile/share" ];
         };
+        mimeApps.enable = true;
+        configFile."mimeapps.list".force = true;
       };
 
       home.packages = with pkgs; [

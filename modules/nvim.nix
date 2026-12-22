@@ -109,8 +109,22 @@ in
           vimdiff = "${cfg.name} -d";
         };
 
-        xdg.dataFile."nvim/site/pack/figs/start/nvim" = lib.mkIf live {
-          source = config.lib.file.mkOutOfStoreSymlink (cfg.liveRepoPath + "/nvim");
+        xdg = {
+          mimeApps = {
+            enable = true;
+            defaultApplications =
+              let
+                nvimDesktop = [ "nvim.desktop" ];
+              in
+              {
+                "text/*" = nvimDesktop;
+                "text/plain" = nvimDesktop;
+                "application/json" = nvimDesktop;
+              };
+          };
+          dataFile."nvim/site/pack/figs/start/nvim" = lib.mkIf live {
+            source = config.lib.file.mkOutOfStoreSymlink (cfg.liveRepoPath + "/nvim");
+          };
         };
       };
     };

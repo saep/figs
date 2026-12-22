@@ -18,6 +18,22 @@
         package = config.lib.nixGL.wrap wrapped;
         setAsDefaultBrowser = true;
         nativeMessagingHosts = [ pkgs.keepassxc ];
+
+      };
+      xdg = {
+        enable = true;
+        mimeApps = {
+          enable = true;
+          defaultApplications =
+            let
+              zenDesktop = [ "zen-twilight.desktop" ];
+            in
+            {
+              "x-scheme-handler/http" = zenDesktop;
+              "x-scheme-handler/https" = zenDesktop;
+              "text/html" = zenDesktop;
+            };
+        };
       };
     };
 }
