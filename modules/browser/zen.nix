@@ -2,6 +2,7 @@
   flake.modules.homeManager.zen-browser =
     {
       config,
+      lib,
       pkgs,
       ...
     }:
@@ -17,9 +18,9 @@
         enable = true;
         package = config.lib.nixGL.wrap wrapped;
         setAsDefaultBrowser = true;
-        nativeMessagingHosts = [ pkgs.keepassxc ];
-
+        nativeMessagingHosts = lib.optionals config.programs.keepassxc.enable [ pkgs.keepassxc ];
       };
+      programs.keepassxc.settings.Browser.Firefox = true;
       xdg = {
         enable = true;
         mimeApps = {

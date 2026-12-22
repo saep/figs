@@ -18,6 +18,7 @@ in
       imports = [
         hmModules.chromium-browser
         hmModules.zen-browser
+        hmModules.keepassxc
         hmModules.wezterm
         hmModules.mpd
         hmModules.zathura
@@ -38,8 +39,6 @@ in
       };
 
       home.packages = with pkgs; [
-
-        keepassxc
 
         xdg-utils
 
