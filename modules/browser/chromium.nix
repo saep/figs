@@ -13,7 +13,7 @@
     };
     programs.chromium = {
       enable = true;
-      package = pkgs.ungoogled-chromium;
+      package = config.lib.nixGL.wrap pkgs.ungoogled-chromium;
       extensions = [
         { id = "dbepggeogbaibhgnhhndojpepiihcmeb"; } # vimium
         { id = "oboonakemofpalcgghocfoadofidjkkk"; } # keepassxc-browser

@@ -4,7 +4,6 @@
   ...
 }:
 let
-  inherit (config.saep) saepfigsDir;
   hmModules = config.flake.modules.homeManager;
 in
 {
@@ -12,17 +11,14 @@ in
     {
       config,
       pkgs,
-      osConfig,
       ...
     }:
-    let
-      isNixos = osConfig != null;
-    in
     {
 
       imports = [
         hmModules.chromium-browser
         hmModules.zen-browser
+        hmModules.wezterm
       ];
 
       fonts.fontconfig.enable = true;
@@ -47,98 +43,29 @@ in
         systemDirs = {
           data = [ "${config.home.homeDirectory}/.nix-profile/share" ];
         };
-        configFile."wezterm/wezterm.lua".source =
-          config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/${saepfigsDir}/desktop/wezterm.lua";
       };
 
-      home.packages =
-        with pkgs;
-        let
-          optNixGL = if isNixos then [ ] else [ pkgs.nixgl.nixGLIntel ];
-        in
-        optNixGL
-        ++ [
+      home.packages = with pkgs; [
 
-          keepassxc
+        keepassxc
 
-          xdg-utils
+        xdg-utils
 
-          # cosmic media applet always choses the browser and I almost always want mpd,
-          # as a workaround I bind the media keys to call mpc
-          mpc
+        # cosmic media applet always choses the browser and I almost always want mpd,
+        # as a workaround I bind the media keys to call mpc
+        mpc
 
-          # other
-          remmina
-          pavucontrol
+        # other
+        remmina
+        pavucontrol
 
-          # fonts
-          pkgs.nerd-fonts.fira-code
-          pkgs.nerd-fonts.hasklug
-          pkgs.nerd-fonts.droid-sans-mono
-        ];
-
-      catppuccin.wezterm.enable = false; # builtin
+        # fonts
+        pkgs.nerd-fonts.fira-code
+        pkgs.nerd-fonts.hasklug
+        pkgs.nerd-fonts.droid-sans-mono
+      ];
 
       programs = {
-        wezterm = {
-          enable = true; # currently broken https://github.com/wez/wezterm/issues/5990
-          # error message when trying to source non-existent file
-          enableBashIntegration = false;
-          enableZshIntegration = false;
-          package =
-            if isNixos then
-              pkgs.wezterm
-            else
-              let
-                wrapper = pkgs.nixgl.nixGLIntel;
-              in
-              pkgs.writeShellScriptBin "wezterm" ''
-                ${wrapper}/bin/nixGLIntel ${pkgs.wezterm}/bin/wezterm "$@"
-              '';
-        };
-
-        # ghostty {{{2
-        ghostty = {
-          enable = isNixos; # doesn't work, even with the nixgl wrapper
-          settings = {
-            command = "nu";
-            theme = "catppuccin-mocha";
-            font-family = "Hasklug Nerd Font";
-            font-size = 14;
-            window-theme = "ghostty";
-
-            mouse-scroll-multiplier = 0.25;
-
-            keybind = [
-              "ctrl+shift+minus=increase_font_size:1"
-              "ctrl+,=unbind"
-              "ctrl+shift+,=unbind"
-            ];
-            window-decoration = false;
-          };
-        };
-
-        # kitty {{{2
-        kitty = {
-          enable = true;
-          package =
-            if isNixos then
-              pkgs.kitty
-            else
-              let
-                wrapper = pkgs.nixgl.nixGLIntel;
-              in
-              pkgs.writeShellScriptBin "kitty" ''
-                ${wrapper}/bin/nixGLIntel ${pkgs.kitty}/bin/kitty "$@"
-              '';
-          font = {
-            name = "Hasklug Nerd Font";
-            size = 14;
-          };
-          settings = {
-            enable_audio_bell = false;
-          };
-        };
         ncmpcpp = {
           enable = true;
         };
