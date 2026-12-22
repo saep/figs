@@ -14,6 +14,7 @@ in
     {
       imports = [
         hmModules.lazygit
+        hmModules.nushell
       ];
 
       fonts.fontconfig.enable = true;

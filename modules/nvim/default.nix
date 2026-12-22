@@ -86,10 +86,6 @@ in
         };
       };
 
-      imports = [
-        hmModules.lazygit # snacks uses it
-      ];
-
       config = {
         catppuccin.nvim.enable = false; # incompatible with how I configure neovim
 
