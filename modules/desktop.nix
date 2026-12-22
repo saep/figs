@@ -39,17 +39,13 @@ in
       };
 
       home.packages = with pkgs; [
-
         xdg-utils
 
-        # other
         remmina
-        pavucontrol
 
-        # fonts
-        pkgs.nerd-fonts.fira-code
-        pkgs.nerd-fonts.hasklug
-        pkgs.nerd-fonts.droid-sans-mono
+        nerd-fonts.fira-code
+        nerd-fonts.hasklug
+        nerd-fonts.droid-sans-mono
       ];
     };
 }
