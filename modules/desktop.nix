@@ -19,6 +19,7 @@ in
         hmModules.chromium-browser
         hmModules.zen-browser
         hmModules.wezterm
+        hmModules.mpd
       ];
 
       fonts.fontconfig.enable = true;
@@ -51,10 +52,6 @@ in
 
         xdg-utils
 
-        # cosmic media applet always choses the browser and I almost always want mpd,
-        # as a workaround I bind the media keys to call mpc
-        mpc
-
         # other
         remmina
         pavucontrol
@@ -66,9 +63,6 @@ in
       ];
 
       programs = {
-        ncmpcpp = {
-          enable = true;
-        };
         zathura = {
           enable = true;
           options = {
@@ -108,21 +102,6 @@ in
             recolor-lightcolor = "#1E1E1E";
             recolor-darkcolor = "#D4D4CF";
           };
-        };
-      };
-      services = {
-        mpd = {
-          enable = true;
-          musicDirectory = "${config.home.homeDirectory}/Music";
-          extraConfig = ''
-            audio_output {
-              type "pulse"
-              name "PA"
-            }
-          '';
-        };
-        mpdris2 = {
-          enable = true;
         };
       };
     };
