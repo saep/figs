@@ -24,6 +24,13 @@ require("snacks").setup({
   indent = { enabled = true },
   input = { enabled = true },
   git = { enabled = true },
+  lazygit = {
+    configure = true,
+    win = {
+      width = 0.9,
+      height = 0.9,
+    },
+  },
   notifier = { enabled = true },
   notify = { enabled = true },
   scope = { enabled = true },

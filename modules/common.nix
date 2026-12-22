@@ -17,6 +17,7 @@ in
     {
       imports = [
         hmModules.git
+        hmModules.lazygit
       ];
       catppuccin = {
         enable = true;
