@@ -3,6 +3,7 @@ local act = wezterm.action
 
 local config = wezterm.config_builder()
 config.color_scheme = "catppuccin-mocha"
+config.default_prog = { "nu" }
 config.font = wezterm.font("Hasklug Nerd Font")
 config.font_size = 14.0
 config.enable_tab_bar = true
