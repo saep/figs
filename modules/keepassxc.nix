@@ -6,6 +6,7 @@
       autostart = true;
       settings = {
         General = {
+          HideWindowOnCopy = true;
           MinimizeOnCopy = true;
           MinimizeOnOpenUrl = true;
         };
