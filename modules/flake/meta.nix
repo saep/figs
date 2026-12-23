@@ -5,6 +5,11 @@
       type = lib.types.str;
       default = "saep";
     };
+    secureLocation = lib.mkOption {
+      type = lib.types.bool;
+      default = false;
+      description = "If the computer is in a secure enough location that some auto locking mechanisms are not very useful and mostly inconvenient.";
+    };
     stateVersion = lib.mkOption {
       type = lib.types.str;
       default = "26.11";

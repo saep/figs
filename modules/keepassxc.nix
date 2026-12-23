@@ -1,3 +1,7 @@
+{ config, ... }:
+let
+  inherit (config.saep) secureLocation;
+in
 {
   flake.modules.homeManager.keepassxc = {
     xdg.autostart.enable = true;
@@ -23,6 +27,11 @@
           MinimizeToTray = true;
           ShowTrayIcon = true;
           MinimizeOnStartup = true;
+        };
+        Security = {
+          LockDatabaseIdle = !secureLocation;
+          LockDatabaseScreenLock = true;
+          QuickUnlock = false;
         };
         SSHAgent = {
           Enabled = true;
