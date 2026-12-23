@@ -36,5 +36,9 @@
             };
         };
       };
+
+      home.file.".mozilla/native-messaging-hosts/org.keepassxc.keepassxc_browser.json".source =
+        lib.mkIf config.programs.keepassxc.enable "${pkgs.keepassxc}/lib/mozilla/native-messaging-hosts/org.keepassxc.keepassxc_browser.json";
+
     };
 }
