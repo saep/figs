@@ -29,7 +29,14 @@ export BORG_PASSPHRASE
 info() { printf "\n%s %s\n\n" "$( date )" "$*" >&2; }
 trap 'echo $( date ) Backup interrupted >&2; exit 2' INT TERM
 
-folders=(documents Music)
+folders=(documents)
+case "${mountPoint}" in
+  *63667f4b-5acb-4c1c-9ed3-392785be5868*)
+    ;;
+  *)
+    folders+=(Music)
+    ;;
+esac
 
 for folder in "${folders[@]}"; do
     if [ -d "${HOME}/${folder}" ]; then
