@@ -20,7 +20,7 @@
         setAsDefaultBrowser = true;
         nativeMessagingHosts = lib.optionals config.programs.keepassxc.enable [ pkgs.keepassxc ];
       };
-      programs.keepassxc.settings.Browser.Firefox = true;
+      programs.keepassxc.settings.Browser.Mozilla = true;
       xdg = {
         enable = true;
         mimeApps = {

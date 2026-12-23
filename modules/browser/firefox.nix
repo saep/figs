@@ -65,6 +65,6 @@
           };
         };
       };
-      programs.keepassxc.settings.Browser.Firefox = true;
+      programs.keepassxc.settings.Browser.Mozilla = true;
     };
 }
